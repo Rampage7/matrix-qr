@@ -12,10 +12,23 @@
     canvas {
       display: block;
     }
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: red;
+      font-size: 32px;
+      font-family: monospace;
+      display: none;
+      text-shadow: 0 0 10px red;
+    }
   </style>
 </head>
 <body>
   <canvas id="matrix"></canvas>
+  <div id="message">Я бы мог добавить сюда скример, но я добряк</div>
+
   <script>
     const canvas = document.getElementById('matrix');
     const ctx = canvas.getContext('2d');
@@ -46,6 +59,11 @@
     }
 
     setInterval(draw, 33);
+
+    // показать текст через 5 секунд
+    setTimeout(() => {
+      document.getElementById("message").style.display = "block";
+    }, 5000);
   </script>
 </body>
 </html>
